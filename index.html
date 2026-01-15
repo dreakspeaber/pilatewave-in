@@ -3,24 +3,244 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PilateWave</title>
+    <title>Pilatewave AI | Private AI Consulting</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 </head>
 <body>
-    <div class="hero-container">
-        <div class="hero-content">
-            <div class="hero-gif-wrapper">
-                <img id="heroGif" src="hero.gif" alt="Hero Animation" />
-                <canvas id="gifCanvas" style="display: none;"></canvas>
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress">
+        <div class="scroll-progress-bar" id="scrollProgress"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <div class="nav-logo">Pilatewave AI</div>
+            <div class="nav-links">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#partners" class="nav-link">Partners</a>
+                <a href="#contact" class="nav-link">Contact</a>
             </div>
         </div>
-    </div>
-    
-    <div class="content-section">
-        <h1>Welcome to PilateWave</h1>
-        <p>Scroll down to see the animation play forward, scroll up to rewind.</p>
-        <div class="spacer"></div>
-    </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-gif-wrapper">
+                    <img id="heroGif" src="app/20260115_0701_New Video_storyboard_01kezme1erfgnt07jehk2bt8yg.gif" alt="Hero Animation" />
+                    <canvas id="gifCanvas" style="display: none;"></canvas>
+                </div>
+            </div>
+            
+            <!-- Hero Text Overlay -->
+            <div class="hero-text-overlay">
+                <div class="hero-text-wrapper">
+                    <h1 class="hero-title">
+                        <span class="hero-line" data-text="Unleashing">Unleashing</span>
+                        <span class="hero-line" data-text="True">True</span>
+                        <span class="hero-line" data-text="AI">AI</span>
+                    </h1>
+                    <p class="hero-subtitle">Unlocking the complete potential of AI</p>
+                </div>
+                <div class="scroll-indicator">
+                    <span>scroll ↓</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Manifesto Section -->
+    <section class="manifesto-section" id="about">
+        <div class="container">
+            <div class="manifesto-content">
+                <div class="section-label">Manifesto</div>
+                <h2 class="section-title">
+                    With <span class="highlight">EMOTION</span> + <span class="highlight">INNOVATION</span>,<br>
+                    We push the boundaries<br>
+                    of digital creativity.
+                </h2>
+                <p class="section-description">
+                    We are a founder-led Indian born, global AI consulting and technology studio.
+                </p>
+                <p class="section-description">
+                    Every brand has a story, from startups finding their voice to enterprises refining their legacy. 
+                    We ensure that tale shines brilliantly. With a blend of rapid iteration and collaborative spirit, 
+                    we empower you to reshape your digital narrative with Private AI solutions.
+                </p>
+                <a href="#contact" class="cta-link">Get in touch →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Services</div>
+                <h2 class="section-title-large">Elevating Brands<br>in Unexpected Ways.</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-item" data-animate>
+                    <div class="service-number">01</div>
+                    <div class="service-content">
+                        <h3>AI Efficiency</h3>
+                        <p>Advanced text systems and intelligent data management to optimize your business workflows</p>
+                    </div>
+                </div>
+                <div class="service-item" data-animate>
+                    <div class="service-number">02</div>
+                    <div class="service-content">
+                        <h3>Cloud Models</h3>
+                        <p>Secure workflow enhancement for digital documents with enterprise-grade cloud infrastructure</p>
+                    </div>
+                </div>
+                <div class="service-item" data-animate>
+                    <div class="service-number">03</div>
+                    <div class="service-content">
+                        <h3>AI Consultation</h3>
+                        <p>Tailored strategies for Machine Learning and Data Analytics to drive business growth</p>
+                    </div>
+                </div>
+                <div class="service-item" data-animate>
+                    <div class="service-number">04</div>
+                    <div class="service-content">
+                        <h3>Document Intelligence</h3>
+                        <p>Transform unstructured data into actionable insights with advanced NLP and AI</p>
+                    </div>
+                </div>
+                <div class="service-item" data-animate>
+                    <div class="service-number">05</div>
+                    <div class="service-content">
+                        <h3>Private AI Solutions</h3>
+                        <p>Secure, on-premises AI deployments ensuring data privacy and compliance</p>
+                    </div>
+                </div>
+                <div class="service-item" data-animate>
+                    <div class="service-number">06</div>
+                    <div class="service-content">
+                        <h3>Strategic Intelligence</h3>
+                        <p>Machine learning consulting and custom AI solution deployment</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="partners-section" id="partners">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Partners</div>
+                <h2 class="section-title-large">Trusted by<br>Industry Leaders</h2>
+            </div>
+            
+            <!-- Partner Marquee -->
+            <div class="partners-marquee">
+                <div class="partners-track">
+                    <div class="partner-item">Google</div>
+                    <div class="partner-item">AWS</div>
+                    <div class="partner-item">NVIDIA</div>
+                    <div class="partner-item">OpenAI</div>
+                    <div class="partner-item">SpaceX</div>
+                    <div class="partner-item">Gemini</div>
+                    <div class="partner-item">Microsoft</div>
+                    <div class="partner-item">Meta</div>
+                    <!-- Duplicate for seamless loop -->
+                    <div class="partner-item">Google</div>
+                    <div class="partner-item">AWS</div>
+                    <div class="partner-item">NVIDIA</div>
+                    <div class="partner-item">OpenAI</div>
+                    <div class="partner-item">SpaceX</div>
+                    <div class="partner-item">Gemini</div>
+                    <div class="partner-item">Microsoft</div>
+                    <div class="partner-item">Meta</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Background Video for Partners -->
+        <div class="partners-video-bg">
+            <video autoplay muted loop playsinline>
+                <source src="app/public/partners_video.mp4" type="video/mp4">
+            </video>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="philosophy-section">
+        <div class="container">
+            <div class="philosophy-content">
+                <h2 class="section-title-large">
+                    Where Different<br>
+                    Is the Standard.
+                </h2>
+                <p class="philosophy-text">Choose Pilatewave AI for enterprise-grade Private AI solutions</p>
+                <div class="philosophy-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="50">0</div>
+                        <div class="stat-label">Active Projects</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="98">0</div>
+                        <div class="stat-label">Client Satisfaction</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="500">0</div>
+                        <div class="stat-label">AI Models Deployed</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">
+                    How about<br>
+                    we do a thing<br>
+                    or two,
+                </h2>
+                <a href="#contact" class="cta-button">Get in touch →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">Pilatewave AI</div>
+                    <div class="footer-company">OPC Pvt Ltd</div>
+                </div>
+                <div class="footer-info">
+                    <div class="footer-address">
+                        26/C, Electronics City<br>
+                        Hosur Road Phase 1<br>
+                        Bangalore, India
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <a href="#about">About</a>
+                    <a href="#services">Services</a>
+                    <a href="#partners">Partners</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+            <div class="footer-legal">
+                <p>&copy; 2024 Pilatewave AI OPC Pvt Ltd. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
 
     <script src="script.js"></script>
 </body>
