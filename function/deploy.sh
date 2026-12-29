@@ -11,6 +11,7 @@ npm --prefix ../app run build
 rm -rf public
 cp -R ../app/dist public
 
+# The framework answers /robots.txt and /favicon.ico with 404 unless IGNORED_ROUTES names something else.
 gcloud functions deploy pilatewave-site \
   --project="$project" \
   --region=asia-southeast1 \
@@ -21,4 +22,5 @@ gcloud functions deploy pilatewave-site \
   --trigger-http \
   --allow-unauthenticated \
   --memory=256Mi \
+  --set-env-vars=IGNORED_ROUTES=/ignored-by-functions-framework \
   --max-instances=5
