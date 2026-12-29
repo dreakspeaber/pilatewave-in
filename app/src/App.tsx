@@ -1,10 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Cpu, Cloud, Lightbulb, Mail } from 'lucide-react';
-
-gsap.registerPlugin(ScrollTrigger);
+import { Clapperboard, Mail, Search } from 'lucide-react';
 
 const PrivacyPolicy = () => (
   <div className="smooth-scroll-wrapper" style={{ padding: '8rem 2rem' }}>
@@ -64,36 +61,8 @@ const Home = () => {
       }
     );
 
-    // Services/Layer Complex Animation
-    const section = document.getElementById('services');
-    const cards: Element[] = gsap.utils.toArray('.service-card');
-
-    if (section && cards.length) {
-      // Services Scroll Animation - ensuring visibility
-      gsap.utils.toArray('.glass-card').forEach((card: any) => {
-        gsap.fromTo(card,
-          { opacity: 0, y: 30 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 1,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: card,
-              start: "top 90%", // Trigger earlier
-              toggleActions: "play none none reverse"
-            }
-          }
-        );
-      });
-    }
-
     // Partners Nuance Hover Effect - Scroll wave removed as requested
     // Hover logic handled via CSS for better performance and simplicity
-
-    return () => {
-      ScrollTrigger.getAll().forEach(t => t.kill());
-    };
   }, []);
 
   return (
@@ -152,10 +121,10 @@ const Home = () => {
             fontWeight: 700,
             textShadow: '0 2px 30px rgba(0,0,0,1), 0 0 10px rgba(0,0,0,0.8)'
           }}>
-            Where business meets AI. Specialized AI consulting services to optimize your business solutions with private, high-performance intelligence.
+            We build AI products for storytelling and shopping. Istories helps you create movies with AI, and Glamup helps shoppers find lifestyle products by meaning.
           </p>
           <div style={{ marginTop: '3.5rem', display: 'flex', gap: '1.5rem', justifyContent: 'center' }}>
-            <a href="#services" className="btn-primary">Explore Services</a>
+            <a href="#products" className="btn-primary">See Our Products</a>
             <a href="#mission" className="btn-primary" style={{ background: 'transparent', border: '2px solid var(--accent-color)', color: 'var(--accent-color)' }}>Our Mission</a>
           </div>
         </div>
@@ -167,38 +136,33 @@ const Home = () => {
           <span className="caption">Our Vision</span>
           <h2 style={{ fontSize: '4.5rem', marginBottom: '2.5rem', fontWeight: 900 }}>Scaling <span className="accent-text">Intelligence</span></h2>
           <p style={{ fontSize: '1.35rem', color: '#ffffff', lineHeight: '1.8', marginBottom: '2rem', fontWeight: 500 }}>
-            At Pilatewave AI, we believe in the transformative power of private AI. Our mission is to bridge the gap between complex machine learning architectures and real-world business efficiency.
+            Our mission is to turn advanced AI into products people can use to make things and find things, without needing to know how the models work.
           </p>
           <p style={{ fontSize: '1.25rem', color: '#ccc', lineHeight: '1.8' }}>
-            We specialize in creating customized solutions that drive innovation, reduce operational costs, and boost growth through intelligent automation and secure data management.
+            We are starting with two: Istories for movie creation, and Glamup for lifestyle shopping.
           </p>
         </div>
       </section>
 
-      {/* Services Section */}
-      <section id="services">
-        <span className="caption">Dynamic Solutions</span>
-        <h2 style={{ fontSize: '5rem', marginBottom: '5.2rem', textAlign: 'center', fontWeight: 900 }}>The <span className="accent-text">Layer</span></h2>
+      {/* Products Section */}
+      <section id="products">
+        <span className="caption">What We Build</span>
+        <h2 style={{ fontSize: '5rem', marginBottom: '5.2rem', textAlign: 'center', fontWeight: 900 }}>Our <span className="accent-text">Products</span></h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2.5rem', width: '100%', maxWidth: '1200px' }}>
           <div className="glass-card">
-            <Cpu color="var(--accent-color)" size={48} />
-            <h3 style={{ marginTop: '2rem', fontSize: '1.8rem' }}>AI Efficiency</h3>
+            <Clapperboard color="var(--accent-color)" size={48} />
+            <h3 style={{ marginTop: '2rem', fontSize: '1.8rem' }}>Istories</h3>
+            <p style={{ marginTop: '0.75rem', color: 'var(--accent-color)', fontWeight: 600 }}>The first AI-first movie creation tool</p>
             <p style={{ marginTop: '1.5rem', color: '#ffffff', lineHeight: '1.7', fontWeight: 400 }}>
-              Revolutionary interactions for advanced text systems. We build intelligent data pipelines and business applications that transform raw data into actionable insights.
+              Istories puts AI at the centre of making a movie, instead of adding it to a traditional editor.
             </p>
           </div>
           <div className="glass-card">
-            <Cloud color="var(--accent-color)" size={48} />
-            <h3 style={{ marginTop: '2rem', fontSize: '1.8rem' }}>Cloud Models</h3>
+            <Search color="var(--accent-color)" size={48} />
+            <h3 style={{ marginTop: '2rem', fontSize: '1.8rem' }}>Glamup</h3>
+            <p style={{ marginTop: '0.75rem', color: 'var(--accent-color)', fontWeight: 600 }}>Semantic search for lifestyle shopping</p>
             <p style={{ marginTop: '1.5rem', color: '#ffffff', lineHeight: '1.7', fontWeight: 400 }}>
-              Secure management of digital assets across all formats. Our models enhance workflow integrity through seamless spreadsheet and document intelligence.
-            </p>
-          </div>
-          <div className="glass-card">
-            <Lightbulb color="var(--accent-color)" size={48} />
-            <h3 style={{ marginTop: '2rem', fontSize: '1.8rem' }}>Consultation</h3>
-            <p style={{ marginTop: '1.5rem', color: '#ffffff', lineHeight: '1.7', fontWeight: 400 }}>
-              Tailored strategies for AI integration. From machine learning audits to full-scale enterprise AI roadmaps personalized for your unique business needs.
+              Glamup searches lifestyle e-commerce offerings by meaning, not just keywords. Retailers can also list natively on Glamup, so customers come to them directly.
             </p>
           </div>
         </div>
@@ -297,7 +261,7 @@ const App = () => {
           P<span style={{ color: 'var(--accent-color)' }}>W</span>AI
         </Link>
         <div className="nav-links">
-          <a href="#services" className="nav-link">Services</a>
+          <a href="#products" className="nav-link">Products</a>
           <a href="#partners" className="nav-link">Partners</a>
           <a href="#contact" className="nav-link">Contact</a>
         </div>
