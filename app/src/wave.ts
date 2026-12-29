@@ -359,6 +359,7 @@ function paintPage(colors: string[]) {
   style.setProperty('--ink', colors[1]);
   style.setProperty('--accent', colors[4]);
   style.setProperty('--on-accent', colors[5]);
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', colors[0]);
 }
 
 /** Runs the wave on the canvas and colours the page for the section in view. Returns a function that stops it. */

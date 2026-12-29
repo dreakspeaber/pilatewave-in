@@ -1,0 +1,14 @@
+{
+  "name": "Pilatewave AI",
+  "short_name": "Pilatewave",
+  "description": "Pilatewave AI builds Istories, an AI-first movie creation tool, and Glamup, semantic search for lifestyle shopping, and brings agentic interfaces to enterprises.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#e5401f",
+  "theme_color": "#e5401f",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

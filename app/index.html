@@ -2,14 +2,68 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <script>
-      // Each load picks one of the two looks, before anything is painted.
-      document.documentElement.dataset.look = Math.random() < 0.5 ? 'plate' : 'silk';
-    </script>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pilatewave AI | Istories, Glamup and agentic UI</title>
     <meta name="description" content="Pilatewave AI builds Istories, an AI-first movie creation tool, and Glamup, semantic search for lifestyle shopping, and brings agentic interfaces to enterprises." />
+    <link rel="canonical" href="https://www.pilatewave.in/" />
+    <meta name="theme-color" content="#f1eff6" />
+    <script>
+      // Each load picks one of the two looks, before anything is painted.
+      const silk = Math.random() < 0.5;
+      document.documentElement.dataset.look = silk ? 'silk' : 'plate';
+      if (silk) document.querySelector('meta[name=theme-color]').content = '#e5401f';
+    </script>
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pilatewave AI" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content="https://www.pilatewave.in/" />
+    <meta property="og:title" content="Pilatewave AI | Istories, Glamup and agentic UI" />
+    <meta property="og:description" content="Pilatewave AI builds Istories, an AI-first movie creation tool, and Glamup, semantic search for lifestyle shopping, and brings agentic interfaces to enterprises." />
+    <meta property="og:image" content="https://www.pilatewave.in/share.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="We build AI for film, fashion and enterprise, over a red field with a wave drawn in white thread" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.pilatewave.in/#organization",
+            "name": "Pilatewave AI",
+            "legalName": "PILATEWAVEAI SOFTWARES (OPC) PRIVATE LIMITED",
+            "url": "https://www.pilatewave.in/",
+            "logo": "https://www.pilatewave.in/icon-512.png",
+            "email": "hello@pilatewave.in",
+            "description": "Pilatewave AI builds Istories, an AI-first movie creation tool, and Glamup, semantic search for lifestyle shopping, and brings agentic interfaces to enterprises.",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "26/C, Electronics City, Hosur Road Phase 1",
+              "addressLocality": "Bangalore",
+              "addressRegion": "Karnataka",
+              "postalCode": "560100",
+              "addressCountry": "IN"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "url": "https://www.pilatewave.in/",
+            "name": "Pilatewave AI",
+            "publisher": { "@id": "https://www.pilatewave.in/#organization" }
+          }
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Hanken+Grotesk:wght@400;500;600&family=Syne:wght@500;600&display=swap" />

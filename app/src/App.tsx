@@ -1,7 +1,17 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 
-const LegalPage = ({ title, date, children }: { title: string; date: string; children: ReactNode }) => {
+// index.html describes the home page. Other pages set their own title, description and address.
+const setPageMeta = (title: string, description: string, path: string) => {
+  const url = `https://www.pilatewave.in${path}`;
+  document.title = title;
+  document.querySelector('link[rel=canonical]')?.setAttribute('href', url);
+  for (const [name, value] of [['og:url', url], ['og:title', title], ['og:description', description], ['description', description]])
+    document.querySelector(`meta[property="${name}"], meta[name="${name}"]`)?.setAttribute('content', value);
+};
+
+const LegalPage = ({ title, description, date, path, children }: { title: string; description: string; date: string; path: string; children: ReactNode }) => {
+  useEffect(() => setPageMeta(`${title} | Pilatewave AI`, description, path), [title, description, path]);
   useEffect(() => { window.scrollTo(0, 0); }, []); // braces: newer browsers return a promise, which React would call as cleanup
   return (
     <main className="legal">
@@ -14,7 +24,7 @@ const LegalPage = ({ title, date, children }: { title: string; date: string; chi
 };
 
 const PrivacyPolicy = () => (
-  <LegalPage title="Privacy Policy" date="Effective Date: January 15, 2026">
+  <LegalPage title="Privacy Policy" path="/privacy-policy" description="How Pilatewave AI collects, uses and protects your data." date="Effective Date: January 15, 2026">
     <h2>1. Data Collection</h2>
     <p>Pilatewave AI OPC Pvt Ltd collects minimal data necessary to provide AI consulting services. This may include contact information provided through our inquiry forms.</p>
     <h2>2. Use of Information</h2>
@@ -27,7 +37,7 @@ const PrivacyPolicy = () => (
 );
 
 const TermsOfService = () => (
-  <LegalPage title="Terms of Service" date="Last Updated: January 15, 2026">
+  <LegalPage title="Terms of Service" path="/terms-of-service" description="The terms for using the Pilatewave AI website and services." date="Last Updated: January 15, 2026">
     <h2>1. Acceptance of Terms</h2>
     <p>By accessing our website or services, you agree to be bound by these terms.</p>
     <h2>2. Services</h2>
@@ -52,6 +62,11 @@ const Home = () => {
   const [mode, setMode] = useState('Speak');
 
   useEffect(() => {
+    setPageMeta(
+      'Pilatewave AI | Istories, Glamup and agentic UI',
+      'Pilatewave AI builds Istories, an AI-first movie creation tool, and Glamup, semantic search for lifestyle shopping, and brings agentic interfaces to enterprises.',
+      '/',
+    );
     // The browser looks for the #section before React has drawn it.
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
     let stop = () => {};
