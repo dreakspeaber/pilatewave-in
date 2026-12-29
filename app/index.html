@@ -2,10 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <script>
+      // Each load picks one of the two looks, before anything is painted.
+      document.documentElement.dataset.look = Math.random() < 0.5 ? 'plate' : 'silk';
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pilatewave AI | Istories and Glamup</title>
-    <meta name="description" content="Pilatewave AI builds Istories, an AI-first movie creation tool, and Glamup, semantic search for lifestyle shopping." />
+    <title>Pilatewave AI | Istories, Glamup and agentic UI</title>
+    <meta name="description" content="Pilatewave AI builds Istories, an AI-first movie creation tool, and Glamup, semantic search for lifestyle shopping, and brings agentic interfaces to enterprises." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Hanken+Grotesk:wght@400;500;600&family=Syne:wght@500;600&display=swap" />
   </head>
   <body>
     <div id="root"></div>
