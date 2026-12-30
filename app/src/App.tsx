@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
-import toptalBadge from './toptal-badge.html?raw';
+import { team } from './team';
 
 // index.html describes the home page. Other pages set their own title, description and address.
 const setPageMeta = (title: string, description: string, path: string) => {
@@ -52,22 +52,12 @@ const TermsOfService = () => (
 
 const Team = () => (
   <TextPage title="Team" path="/team" description="The people behind Pilatewave AI." subtitle="The people behind Pilatewave AI.">
-    <h2><Link to="/team/abhijith-v-k">Abhijith V K</Link></h2>
-    <p>Founder and lead architect</p>
-  </TextPage>
-);
-
-const AbhijithVK = () => (
-  <TextPage title="Abhijith V K" path="/team/abhijith-v-k" description="Abhijith V K is the founder and lead architect of Pilatewave AI." subtitle="Founder and lead architect, Pilatewave AI">
-    <div className="person">
-      <div>
-        <p>Abhijith founded Pilatewave AI and leads its architecture, as a full-stack and AI engineer working mainly in Python and Go, with React and Vue on the front end.</p>
-        <p>Earlier work includes an incident-resolution agent for Syngenta, a federated machine learning library at Devron, and work on the bot-builder platform at Gnani.ai.</p>
-        <p>Member of the Toptal network since November 2022.</p>
-      </div>
-      {/* Toptal's own code, unchanged. Its styles apply only while this page is open. */}
-      <div dangerouslySetInnerHTML={{ __html: toptalBadge }} />
-    </div>
+    {team.map(({ slug, name, role }) => (
+      <section key={slug}>
+        <h2><Link to={`/team/${slug}`}>{name}</Link></h2>
+        <p>{role}</p>
+      </section>
+    ))}
   </TextPage>
 );
 
@@ -198,7 +188,17 @@ const App = () => (
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/team" element={<Team />} />
-      <Route path="/team/abhijith-v-k" element={<AbhijithVK />} />
+      {team.map(({ slug, name, role, bio, badge }) => (
+        <Route key={slug} path={`/team/${slug}`} element={
+          <TextPage title={name} path={`/team/${slug}`} description={`${name}, ${role} at Pilatewave AI.`} subtitle={`${role}, Pilatewave AI`}>
+            <div className="person">
+              <div>{bio}</div>
+              {badge && <div dangerouslySetInnerHTML={{ __html: badge }} />}
+            </div>
+            <p><Link to="/team">All team members</Link></p>
+          </TextPage>
+        } />
+      ))}
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
       <Route path="/terms-of-service" element={<TermsOfService />} />
     </Routes>
