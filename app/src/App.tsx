@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import toptalBadge from './toptal-badge.html?raw';
 
 // index.html describes the home page. Other pages set their own title, description and address.
 const setPageMeta = (title: string, description: string, path: string) => {
@@ -10,13 +11,13 @@ const setPageMeta = (title: string, description: string, path: string) => {
     document.querySelector(`meta[property="${name}"], meta[name="${name}"]`)?.setAttribute('content', value);
 };
 
-const LegalPage = ({ title, description, date, path, children }: { title: string; description: string; date: string; path: string; children: ReactNode }) => {
+const TextPage = ({ title, description, subtitle, path, children }: { title: string; description: string; subtitle: string; path: string; children: ReactNode }) => {
   useEffect(() => setPageMeta(`${title} | Pilatewave AI`, description, path), [title, description, path]);
   useEffect(() => { window.scrollTo(0, 0); }, []); // braces: newer browsers return a promise, which React would call as cleanup
   return (
-    <main className="legal">
+    <main className="text-page">
       <h1>{title}</h1>
-      <p>{date}</p>
+      <p>{subtitle}</p>
       {children}
       <p><Link to="/">Back to home</Link></p>
     </main>
@@ -24,7 +25,7 @@ const LegalPage = ({ title, description, date, path, children }: { title: string
 };
 
 const PrivacyPolicy = () => (
-  <LegalPage title="Privacy Policy" path="/privacy-policy" description="How Pilatewave AI collects, uses and protects your data." date="Effective Date: January 15, 2026">
+  <TextPage title="Privacy Policy" path="/privacy-policy" description="How Pilatewave AI collects, uses and protects your data." subtitle="Effective Date: January 15, 2026">
     <h2>1. Data Collection</h2>
     <p>Pilatewave AI OPC Pvt Ltd collects minimal data necessary to provide AI consulting services. This may include contact information provided through our inquiry forms.</p>
     <h2>2. Use of Information</h2>
@@ -33,11 +34,11 @@ const PrivacyPolicy = () => (
     <p>Our "Private AI" philosophy ensures that your proprietary business data is never used to train public models. We prioritize data sovereignty and encryption.</p>
     <h2>4. Compliance</h2>
     <p>We comply with applicable data protection laws in India and follow best practices for global standards like GDPR where applicable.</p>
-  </LegalPage>
+  </TextPage>
 );
 
 const TermsOfService = () => (
-  <LegalPage title="Terms of Service" path="/terms-of-service" description="The terms for using the Pilatewave AI website and services." date="Last Updated: January 15, 2026">
+  <TextPage title="Terms of Service" path="/terms-of-service" description="The terms for using the Pilatewave AI website and services." subtitle="Last Updated: January 15, 2026">
     <h2>1. Acceptance of Terms</h2>
     <p>By accessing our website or services, you agree to be bound by these terms.</p>
     <h2>2. Services</h2>
@@ -46,7 +47,28 @@ const TermsOfService = () => (
     <p>Pilatewave AI shall not be liable for any indirect or consequential damages arising from the use of our consulting advice or AI implementations.</p>
     <h2>4. Governing Law</h2>
     <p>These terms are governed by the laws of India. Any disputes shall be subject to the jurisdiction of courts in Bangalore, Karnataka.</p>
-  </LegalPage>
+  </TextPage>
+);
+
+const Team = () => (
+  <TextPage title="Team" path="/team" description="The people behind Pilatewave AI." subtitle="The people behind Pilatewave AI.">
+    <h2><Link to="/team/abhijith-v-k">Abhijith V K</Link></h2>
+    <p>Founder and lead architect</p>
+  </TextPage>
+);
+
+const AbhijithVK = () => (
+  <TextPage title="Abhijith V K" path="/team/abhijith-v-k" description="Abhijith V K is the founder and lead architect of Pilatewave AI." subtitle="Founder and lead architect, Pilatewave AI">
+    <div className="person">
+      <div>
+        <p>Abhijith founded Pilatewave AI and leads its architecture, as a full-stack and AI engineer working mainly in Python and Go, with React and Vue on the front end.</p>
+        <p>Earlier work includes an incident-resolution agent for Syngenta, a federated machine learning library at Devron, and work on the bot-builder platform at Gnani.ai.</p>
+        <p>Member of the Toptal network since November 2022.</p>
+      </div>
+      {/* Toptal's own code, unchanged. Its styles apply only while this page is open. */}
+      <div dangerouslySetInnerHTML={{ __html: toptalBadge }} />
+    </div>
+  </TextPage>
 );
 
 // One request, made four ways.
@@ -148,6 +170,7 @@ const Home = () => {
           <p>26/C, Electronics City, Hosur Road Phase 1, Bangalore - 560100, KA, India</p>
         </div>
         <div>
+          <Link to="/team">Team</Link>
           <Link to="/privacy-policy">Privacy Policy</Link>
           <Link to="/terms-of-service">Terms of Service</Link>
           <span>© 2026 PilatewaveAI</span>
@@ -168,11 +191,14 @@ const App = () => (
         <a href="/#istories">Istories</a>
         <a href="/#glamup">Glamup</a>
         <a href="/#agentic">Agentic UI</a>
+        <Link to="/team">Team</Link>
         <a href="/#contact">Contact</a>
       </nav>
     </header>
     <Routes>
       <Route path="/" element={<Home />} />
+      <Route path="/team" element={<Team />} />
+      <Route path="/team/abhijith-v-k" element={<AbhijithVK />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
       <Route path="/terms-of-service" element={<TermsOfService />} />
     </Routes>

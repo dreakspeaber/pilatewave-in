@@ -3,7 +3,7 @@ const functions = require('@google-cloud/functions-framework');
 const express = require('express');
 
 const publicDir = path.join(__dirname, 'public');
-const pages = ['/', '/privacy-policy', '/terms-of-service'];
+const pages = ['/', '/team', '/team/abhijith-v-k', '/privacy-policy', '/terms-of-service'];
 
 const app = express();
 app.disable('x-powered-by');
