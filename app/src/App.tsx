@@ -52,9 +52,9 @@ const TermsOfService = () => (
 
 const Team = () => (
   <TextPage title="Team" path="/team" description="The people behind Pilatewave AI." subtitle="The people behind Pilatewave AI.">
-    {team.map(({ slug, name, role }) => (
+    {team.map(({ slug, name, role, bio }) => (
       <section key={slug}>
-        <h2><Link to={`/team/${slug}`}>{name}</Link></h2>
+        <h2>{bio ? <Link to={`/team/${slug}`}>{name}</Link> : name}</h2>
         <p>{role}</p>
       </section>
     ))}
@@ -188,7 +188,7 @@ const App = () => (
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/team" element={<Team />} />
-      {team.map(({ slug, name, role, bio, badge }) => (
+      {team.filter(({ bio }) => bio).map(({ slug, name, role, bio, badge }) => (
         <Route key={slug} path={`/team/${slug}`} element={
           <TextPage title={name} path={`/team/${slug}`} description={`${name}, ${role} at Pilatewave AI.`} subtitle={`${role}, Pilatewave AI`}>
             <div className="person">

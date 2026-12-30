@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import toptalBadge from './toptal-badge.html?raw';
 
-// Everyone on the Team page. Each person's profile is at /team/<slug>.
+// Everyone on the Team page. A person with a bio also gets a profile at /team/<slug>.
 // A new profile address must also be added to function/index.js and public/sitemap.xml.
-export const team: { slug: string; name: string; role: string; bio: ReactNode; badge?: string }[] = [
+export const team: { slug: string; name: string; role: string; bio?: ReactNode; badge?: string }[] = [
   {
     slug: 'abhijith-v-k',
     name: 'Abhijith V K',
@@ -15,4 +15,5 @@ export const team: { slug: string; name: string; role: string; bio: ReactNode; b
     </>,
     badge: toptalBadge, // Toptal's own code, unchanged. Its styles apply only while the profile is open.
   },
+  { slug: 'anila-g', name: 'Anila G', role: 'Project Manager' },
 ];

@@ -10,6 +10,7 @@ npm --prefix ../app ci
 npm --prefix ../app run build
 rm -rf public
 cp -R ../app/dist public
+cp ../app/src/toptal-badge.html .
 
 # The framework answers /robots.txt and /favicon.ico with 404 unless IGNORED_ROUTES names something else.
 gcloud functions deploy pilatewave-site \
