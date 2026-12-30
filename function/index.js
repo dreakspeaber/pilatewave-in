@@ -25,8 +25,8 @@ app.get('/team/abhijith-v-k', (req, res) => {
 // The React router draws these pages in the browser, so each one gets index.html.
 app.get(pages, (req, res) => {
   res.set('Cache-Control', 'no-cache');
-  // Google resets file dates and index.html rarely changes size, so the default ETag would keep returning visitors on an old version.
-  res.sendFile(path.join(publicDir, 'index.html'), { etag: false, lastModified: false });
+  // Not sendFile: its ETag is the file's size and date, which Google resets, so returning visitors would keep an old version.
+  res.type('html').send(fs.readFileSync(path.join(publicDir, 'index.html')));
 });
 
 app.use((req, res) => res.status(404).type('text').send('Not found'));
