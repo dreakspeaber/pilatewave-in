@@ -52,12 +52,14 @@ const TermsOfService = () => (
 
 const Team = () => (
   <TextPage title="Team" path="/team" description="The people behind Pilatewave AI." subtitle="The people behind Pilatewave AI.">
-    {team.map(({ slug, name, role, bio }) => (
-      <section key={slug}>
-        <h2>{bio ? <Link to={`/team/${slug}`}>{name}</Link> : name}</h2>
-        <p>{role}</p>
-      </section>
-    ))}
+    <div className="team">
+      {team.map(({ slug, name, role, bio }) => (
+        <section key={slug}>
+          <h2>{bio ? <Link to={`/team/${slug}`}>{name}</Link> : name}</h2>
+          <p>{role}</p>
+        </section>
+      ))}
+    </div>
   </TextPage>
 );
 

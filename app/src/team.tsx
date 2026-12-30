@@ -16,4 +16,11 @@ export const team: { slug: string; name: string; role: string; bio?: ReactNode; 
     badge: toptalBadge, // Toptal's own code, unchanged. Its styles apply only while the profile is open.
   },
   { slug: 'anila-g', name: 'Anila G', role: 'Project Manager' },
+  { slug: 'roshith-ragavan', name: 'Roshith Ragavan', role: 'Senior Software Engineer' },
+  { slug: 'vijaykumar-t', name: 'VijayKumar T', role: 'Head of Operations' },
+  { slug: 'abhay', name: 'Abhay', role: 'Full Stack Developer' },
+  { slug: 'raghav', name: 'Raghav', role: 'Full Stack Developer' },
+  { slug: 'namratha', name: 'Namratha', role: 'HR' },
+  { slug: 'akhila', name: 'Akhila', role: 'Medical AI Researcher' },
+  { slug: 'ambadi', name: 'Ambadi', role: 'AI Film Expert' },
 ];

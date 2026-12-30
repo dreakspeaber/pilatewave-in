@@ -151,6 +151,7 @@ footer div:last-child { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 body:has(.text-page) header { position: absolute; } /* text would scroll under it */
 .text-page h2 { margin-top: 40px; font-size: 26px; }
 .text-page p { margin: 12px 0 0; }
+.team { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 32px; margin-bottom: 48px; }
 .person { display: flex; flex-wrap: wrap; gap: 32px 56px; margin: 20px 0 40px; }
 .person > :first-child { flex: 1 1 320px; }
 
